@@ -1,0 +1,995 @@
+<!DOCTYPE html>
+<html lang="ca" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IA i Educació - Síntesi Visual</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        ia: {
+                            'blue-dark': '#01004C', // Blau fosc del cartell
+                            'blue-light': '#00BFFF', // Blau clar/elèctric
+                            'cyan': '#00FFFF', // Cian brillant
+                            'purple': '#8A2BE2', // Morat vibrant
+                            'green-accent': '#32CD32', // Verd llima per a accents
+                            'white-light': '#F0F0F0',
+                            'gray-text': '#A0A0A0'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    animation: {
+                        'gradient-xy': 'gradient-xy 15s ease infinite',
+                        'blob': 'blob 7s infinite',
+                        'fadeInUp': 'fadeInUp 0.8s ease-out forwards',
+                        'fadeIn': 'fadeIn 1s ease-out forwards',
+                    },
+                    keyframes: {
+                        'gradient-xy': {
+                            '0%, 100%': { 'background-size': '400% 400%', 'background-position': 'left center' },
+                            '50%': { 'background-size': '200% 200%', 'background-position': 'right center' },
+                        },
+                        'blob': {
+                            '0%, 100%': { transform: 'translate(0px, 0px) scale(1)' },
+                            '33%': { transform: 'translate(30px, -50px) scale(1.1)' },
+                            '66%': { transform: 'translate(-20px, 20px) scale(0.9)' },
+                        },
+                        'fadeInUp': {
+                            '0%': { opacity: '0', transform: 'translateY(20px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        },
+                        'fadeIn': {
+                            '0%': { opacity: '0' },
+                            '100%': { opacity: '1' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #01004C; /* Base dark blue */
+            color: #F0F0F0;
+            font-family: 'Inter', sans-serif;
+        }
+        .hero-gradient {
+            background: linear-gradient(135deg, #01004C 0%, #8A2BE2 100%);
+        }
+        .section-gradient {
+            background: linear-gradient(45deg, #01004C 0%, #00BFFF 100%);
+        }
+        .bg-card {
+            background-color: rgba(1, 0, 76, 0.85); /* Fons fosc semitransparent */
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(0, 191, 255, 0.3);
+        }
+        .text-gradient {
+            background: linear-gradient(45deg, #00BFFF, #00FFFF, #8A2BE2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .hover-glow:hover {
+            box-shadow: 0 0 20px rgba(0, 191, 255, 0.7);
+            border-color: #00FFFF;
+            transform: translateY(-5px);
+            transition: all 0.3s ease-in-out;
+        }
+        .modal-open {
+            overflow: hidden;
+        }
+        /* Fons animat i blobs */
+        .blob-effect {
+            position: absolute;
+            background: linear-gradient(180deg, #8A2BE2 0%, #00BFFF 100%);
+            border-radius: 50%;
+            opacity: 0.3;
+            filter: blur(60px);
+            animation: blob 10s infinite alternate;
+        }
+        .delay-100 { animation-delay: 0.1s; }
+        .delay-200 { animation-delay: 0.2s; }
+        .delay-300 { animation-delay: 0.3s; }
+        .delay-400 { animation-delay: 0.4s; }
+        
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #01004C; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #00BFFF; 
+            border-radius: 5px;
+            border: 2px solid #01004C;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #00FFFF;
+        }
+    </style>
+</head>
+<body class="bg-ia-blue-dark text-ia-white-light font-sans selection:bg-ia-purple selection:text-white">
+
+    <!-- Navigation -->
+    <nav class="bg-ia-blue-dark bg-opacity-95 backdrop-blur-md shadow-lg fixed w-full z-50 border-b border-ia-blue-light/20">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <div class="flex items-center space-x-3 cursor-pointer" onclick="window.scrollTo(0,0)">
+                <i class="fa-solid fa-brain text-3xl text-ia-cyan animate-pulse"></i>
+                <div class="text-gradient font-bold text-2xl tracking-tight">
+                    <span class="text-ia-blue-light">IA</span> Edu
+                </div>
+            </div>
+            <div class="hidden md:flex space-x-6 font-medium text-sm uppercase tracking-wider">
+                <a href="#intro" class="hover:text-ia-cyan transition duration-300">Inici</a>
+                <a href="#pilares" class="hover:text-ia-cyan transition duration-300">Conceptes</a>
+                <a href="#beneficios" class="hover:text-ia-cyan transition duration-300">Beneficis</a>
+                <a href="#desafios" class="hover:text-ia-cyan transition duration-300">Riscos</a>
+                <a href="#herramientas" class="hover:text-ia-cyan transition duration-300">Eines</a>
+                <a href="#prompts" class="hover:text-ia-cyan transition duration-300">Prompts</a>
+                <a href="#metodologia" class="hover:text-ia-cyan transition duration-300">Metodologia</a>
+                <a href="#quiz" class="hover:text-ia-cyan transition duration-300">Quiz</a>
+            </div>
+            <button onclick="document.getElementById('mobile-menu').classList.toggle('hidden')" class="md:hidden text-ia-white-light focus:outline-none hover:text-ia-cyan transition">
+                <i class="fa-solid fa-bars text-2xl"></i>
+            </button>
+        </div>
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-ia-blue-dark p-4 border-t border-ia-blue-light/30 absolute w-full z-40">
+            <a href="#intro" onclick="document.getElementById('mobile-menu').classList.add('hidden')" class="block py-3 border-b border-white/10 hover:text-ia-cyan">Inici</a>
+            <a href="#pilares" onclick="document.getElementById('mobile-menu').classList.add('hidden')" class="block py-3 border-b border-white/10 hover:text-ia-cyan">Conceptes</a>
+            <a href="#beneficios" onclick="document.getElementById('mobile-menu').classList.add('hidden')" class="block py-3 border-b border-white/10 hover:text-ia-cyan">Beneficis</a>
+            <a href="#desafios" onclick="document.getElementById('mobile-menu').classList.add('hidden')" class="block py-3 border-b border-white/10 hover:text-ia-cyan">Riscos</a>
+            <a href="#herramientas" onclick="document.getElementById('mobile-menu').classList.add('hidden')" class="block py-3 border-b border-white/10 hover:text-ia-cyan">Eines</a>
+            <a href="#prompts" onclick="document.getElementById('mobile-menu').classList.add('hidden')" class="block py-3 border-b border-white/10 hover:text-ia-cyan">Prompts</a>
+            <a href="#metodologia" onclick="document.getElementById('mobile-menu').classList.add('hidden')" class="block py-3 border-b border-white/10 hover:text-ia-cyan">Metodologia</a>
+            <a href="#quiz" onclick="document.getElementById('mobile-menu').classList.add('hidden')" class="block py-3 hover:text-ia-cyan">Quiz</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header id="intro" class="relative hero-gradient h-screen min-h-[700px] flex items-center justify-center overflow-hidden pt-16">
+        <div class="absolute inset-0 blob-effect w-[500px] h-[500px] top-0 left-0 -translate-x-1/2 -translate-y-1/2"></div>
+        <div class="absolute inset-0 blob-effect w-[400px] h-[400px] bottom-0 right-0 translate-x-1/3 translate-y-1/3 delay-300"></div>
+        
+        <div class="container mx-auto px-6 relative z-10 text-center">
+            <span class="inline-block py-2 px-5 rounded-full bg-ia-blue-light/20 border border-ia-cyan text-ia-cyan text-sm font-bold mb-6 tracking-widest uppercase animate-fadeInUp delay-100">Síntesi Visual de la Guia</span>
+            <h1 class="text-5xl md:text-7xl font-black text-white mb-6 leading-tight animate-fadeInUp delay-200 tracking-tight">
+                Revolució <br> <span class="text-gradient">Intel·ligència Artificial</span> <br> a l'Aula
+            </h1>
+            <p class="text-lg md:text-xl text-ia-gray-text mb-10 max-w-3xl mx-auto animate-fadeInUp delay-300 leading-relaxed">
+                Una síntesi visual de la guia oficial per a docents. Comprén els fonaments tècnics, domina l'enginyeria de prompts, integra eines en la teua programació i aplica l'ètica en l'era de la IA Generativa.
+            </p>
+            <div class="flex flex-col md:flex-row justify-center gap-4 animate-fadeInUp delay-400">
+                <a href="#pilares" class="inline-flex items-center justify-center bg-ia-cyan hover:bg-white text-ia-blue-dark font-bold py-4 px-8 rounded-full shadow-[0_0_20px_rgba(0,255,255,0.5)] transition transform hover:-translate-y-1">
+                    Començar Guia <i class="fa-solid fa-arrow-down ml-2"></i>
+                </a>
+                <a href="#quiz" class="inline-flex items-center justify-center border-2 border-ia-purple hover:bg-ia-purple text-ia-white-light font-bold py-4 px-8 rounded-full transition transform hover:-translate-y-1">
+                    Anar al Quiz <i class="fa-solid fa-question-circle ml-2"></i>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- 1. Conceptos Clave -->
+    <section id="pilares" class="py-24 section-gradient relative overflow-hidden">
+        <div class="container mx-auto px-6 relative z-10">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-white mb-2">Conceptes Fonamentals</h2>
+                <div class="w-20 h-1 bg-ia-cyan mx-auto mb-4"></div>
+                <p class="text-ia-gray-text">La base teòrica necessària abans d'entrar a l'aula.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Card 1 -->
+                <div onclick="openModal('modal_ia_que_es')" class="bg-card p-8 rounded-2xl cursor-pointer hover-glow group transition-all duration-300 flex flex-col h-full">
+                    <div class="w-16 h-16 bg-ia-blue-light/20 rounded-full flex items-center justify-center text-ia-cyan text-3xl mb-6 group-hover:scale-110 transition">
+                        <i class="fa-solid fa-microchip"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-white mb-3">Què és la IA?</h3>
+                    <p class="text-gray-300 text-sm leading-relaxed flex-grow">Definició ampliada, evolució històrica des de Turing fins als Transformers i la diferència clau entre automatització i intel·ligència.</p>
+                    <div class="mt-6 text-ia-cyan text-sm font-bold flex items-center">LLEGIR MÉS <i class="fa-solid fa-chevron-right ml-2 text-xs"></i></div>
+                </div>
+
+                <!-- Card 2 -->
+                <div onclick="openModal('modal_ia_tipos')" class="bg-card p-8 rounded-2xl cursor-pointer hover-glow group transition-all duration-300 flex flex-col h-full">
+                    <div class="w-16 h-16 bg-ia-purple/20 rounded-full flex items-center justify-center text-ia-purple text-3xl mb-6 group-hover:scale-110 transition">
+                        <i class="fa-solid fa-layer-group"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-white mb-3">Predictiva vs Generativa</h3>
+                    <p class="text-gray-300 text-sm leading-relaxed flex-grow">Aprofundiment en els tipus d'IA, aprenentatge supervisat vs no supervisat, i la revolució de la IA Generativa (GenAI).</p>
+                    <div class="mt-6 text-ia-purple text-sm font-bold flex items-center">LLEGIR MÉS <i class="fa-solid fa-chevron-right ml-2 text-xs"></i></div>
+                </div>
+
+                <!-- Card 3 -->
+                <div onclick="openModal('modal_ia_como_piensa')" class="bg-card p-8 rounded-2xl cursor-pointer hover-glow group transition-all duration-300 flex flex-col h-full">
+                    <div class="w-16 h-16 bg-ia-green-accent/20 rounded-full flex items-center justify-center text-ia-green-accent text-3xl mb-6 group-hover:scale-110 transition">
+                        <i class="fa-solid fa-network-wired"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-white mb-3">Xarxes Neuronals</h3>
+                    <p class="text-gray-300 text-sm leading-relaxed flex-grow">Tokens, vectors i probabilitat. Entenent la "caixa negra" i per què la IA no "raona" com un humà.</p>
+                    <div class="mt-6 text-ia-green-accent text-sm font-bold flex items-center">LLEGIR MÉS <i class="fa-solid fa-chevron-right ml-2 text-xs"></i></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 2. Beneficios -->
+    <section id="beneficios" class="py-24 bg-ia-blue-dark relative overflow-hidden">
+        <!-- Background blob -->
+        <div class="absolute top-1/4 left-0 w-full h-full bg-gradient-radial from-ia-purple/10 to-transparent opacity-50 pointer-events-none"></div>
+
+        <div class="container mx-auto px-6 relative z-10">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-white mb-2">Beneficis Educatius</h2>
+                <div class="w-20 h-1 bg-ia-purple mx-auto mb-4"></div>
+                <p class="text-ia-gray-text">Oportunitats transformadores per a docents i alumnat.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div onclick="openModal('modal_beneficio_personalizacion')" class="bg-card p-8 rounded-2xl cursor-pointer hover-glow border-b-4 border-ia-cyan">
+                    <i class="fa-solid fa-person-chalkboard text-4xl text-ia-cyan mb-4"></i>
+                    <h3 class="text-xl font-bold text-white">Personalització i Inclusió</h3>
+                    <p class="text-gray-400 mt-2 text-sm">Adaptació multinivell, DUA i suport per a NEE.</p>
+                </div>
+                <div onclick="openModal('modal_beneficio_optimizacion')" class="bg-card p-8 rounded-2xl cursor-pointer hover-glow border-b-4 border-ia-purple">
+                    <i class="fa-solid fa-clock text-4xl text-ia-purple mb-4"></i>
+                    <h3 class="text-xl font-bold text-white">Eficiència Administrativa</h3>
+                    <p class="text-gray-400 mt-2 text-sm">Reducció dràstica de burocràcia i gestió.</p>
+                </div>
+                <div onclick="openModal('modal_beneficio_recursos')" class="bg-card p-8 rounded-2xl cursor-pointer hover-glow border-b-4 border-ia-green-accent">
+                    <i class="fa-solid fa-wand-magic-sparkles text-4xl text-ia-green-accent mb-4"></i>
+                    <h3 class="text-xl font-bold text-white">Creativitat Augmentada</h3>
+                    <p class="text-gray-400 mt-2 text-sm">Superant el "bloqueig de l'escriptor" i generant materials innovadors.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. Desafíos y Riesgos -->
+    <section id="desafios" class="py-24 bg-black/20 relative">
+        <div class="container mx-auto px-6">
+            <div class="flex flex-col md:flex-row items-center gap-12">
+                <div class="md:w-1/2">
+                    <h2 class="text-4xl font-bold text-white mb-6">Reptes Ètics i Legals</h2>
+                    <p class="text-lg text-gray-300 mb-6">L'ús de la IA comporta responsabilitats crítiques. La guia emfatitza el marc normatiu europeu i l'ètica digital.</p>
+                    
+                    <div class="space-y-4">
+                        <div onclick="openModal('modal_desafio_privacidad')" class="flex items-center p-4 bg-ia-blue-dark/50 rounded-lg border border-ia-purple/30 cursor-pointer hover:bg-ia-purple/20 transition">
+                            <div class="w-10 h-10 rounded-full bg-red-500/20 flex items-center justify-center text-red-400 mr-4"><i class="fa-solid fa-shield-halved"></i></div>
+                            <div>
+                                <h4 class="font-bold text-white">Privacitat i Dades (RGPD)</h4>
+                                <p class="text-xs text-gray-400">Protecció del menor i propietat de les dades.</p>
+                            </div>
+                        </div>
+                        <div onclick="openModal('modal_desafio_sesgos')" class="flex items-center p-4 bg-ia-blue-dark/50 rounded-lg border border-ia-purple/30 cursor-pointer hover:bg-ia-purple/20 transition">
+                            <div class="w-10 h-10 rounded-full bg-yellow-500/20 flex items-center justify-center text-yellow-400 mr-4"><i class="fa-solid fa-triangle-exclamation"></i></div>
+                            <div>
+                                <h4 class="font-bold text-white">Biaixos i Al·lucinacions</h4>
+                                <p class="text-xs text-gray-400">Estereotips culturals i veracitat de la informació.</p>
+                            </div>
+                        </div>
+                        <div onclick="openModal('modal_desafio_brecha')" class="flex items-center p-4 bg-ia-blue-dark/50 rounded-lg border border-ia-purple/30 cursor-pointer hover:bg-ia-purple/20 transition">
+                            <div class="w-10 h-10 rounded-full bg-blue-500/20 flex items-center justify-center text-blue-400 mr-4"><i class="fa-solid fa-scale-unbalanced"></i></div>
+                            <div>
+                                <h4 class="font-bold text-white">Bretxa Digital i Plagi</h4>
+                                <p class="text-xs text-gray-400">Equitat en l'accés i autoria de treballs.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Elemento visual sustitutivo de la foto -->
+                <div class="md:w-1/2 relative h-[400px] flex items-center justify-center">
+                    <div class="absolute inset-0 bg-ia-cyan/10 rounded-full blur-3xl animate-pulse"></div>
+                    <div class="relative z-10 grid grid-cols-2 gap-4">
+                        <div class="w-32 h-32 bg-card border border-ia-cyan/30 rounded-2xl flex items-center justify-center text-5xl text-ia-cyan shadow-[0_0_15px_rgba(0,255,255,0.3)]">
+                            <i class="fa-solid fa-user-secret"></i>
+                        </div>
+                        <div class="w-32 h-32 bg-card border border-ia-purple/30 rounded-2xl flex items-center justify-center text-5xl text-ia-purple shadow-[0_0_15px_rgba(138,43,226,0.3)] mt-12">
+                            <i class="fa-solid fa-copyright"></i>
+                        </div>
+                        <div class="w-32 h-32 bg-card border border-ia-green-accent/30 rounded-2xl flex items-center justify-center text-5xl text-ia-green-accent shadow-[0_0_15px_rgba(50,205,50,0.3)] -mt-12">
+                            <i class="fa-solid fa-scale-balanced"></i>
+                        </div>
+                        <div class="w-32 h-32 bg-card border border-ia-blue-light/30 rounded-2xl flex items-center justify-center text-5xl text-ia-blue-light shadow-[0_0_15px_rgba(0,191,255,0.3)]">
+                            <i class="fa-solid fa-gavel"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. Herramientas -->
+    <section id="herramientas" class="py-24 bg-ia-blue-dark relative overflow-hidden">
+         <div class="container mx-auto px-6 relative z-10">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-white mb-2">Caixa d'Eines Docent (2025)</h2>
+                <div class="w-20 h-1 bg-ia-green-accent mx-auto mb-4"></div>
+                <p class="text-ia-gray-text">Ecosistema d'aplicacions actualitzat a les últimes versions.</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Tool 1 -->
+                <div onclick="openModal('modal_herramienta_texto')" class="group bg-card p-6 rounded-xl border border-white/5 hover:border-ia-cyan transition cursor-pointer h-full">
+                    <div class="text-ia-cyan text-4xl mb-4 group-hover:-translate-y-2 transition transform"><i class="fa-solid fa-paragraph"></i></div>
+                    <h3 class="text-lg font-bold text-white">Text i Chatbots</h3>
+                    <p class="text-sm text-gray-400 mt-2">GPT-5, Gemini 2.5 Pro, Claude 4.</p>
+                </div>
+                <!-- Tool 2 -->
+                <div onclick="openModal('modal_herramienta_imagen')" class="group bg-card p-6 rounded-xl border border-white/5 hover:border-ia-purple transition cursor-pointer h-full">
+                    <div class="text-ia-purple text-4xl mb-4 group-hover:-translate-y-2 transition transform"><i class="fa-solid fa-image"></i></div>
+                    <h3 class="text-lg font-bold text-white">Multimèdia</h3>
+                    <p class="text-sm text-gray-400 mt-2">Midjourney v7, DALL-E 3.</p>
+                </div>
+                <!-- Tool 3 -->
+                <div onclick="openModal('modal_herramienta_audio')" class="group bg-card p-6 rounded-xl border border-white/5 hover:border-ia-green-accent transition cursor-pointer h-full">
+                    <div class="text-ia-green-accent text-4xl mb-4 group-hover:-translate-y-2 transition transform"><i class="fa-solid fa-music"></i></div>
+                    <h3 class="text-lg font-bold text-white">Àudio i Veu</h3>
+                    <p class="text-sm text-gray-400 mt-2">Suno v4, ElevenLabs.</p>
+                </div>
+                <!-- Tool 4 -->
+                <div onclick="openModal('modal_herramienta_presentacion')" class="group bg-card p-6 rounded-xl border border-white/5 hover:border-ia-blue-light transition cursor-pointer h-full">
+                    <div class="text-ia-blue-light text-4xl mb-4 group-hover:-translate-y-2 transition transform"><i class="fa-solid fa-chalkboard"></i></div>
+                    <h3 class="text-lg font-bold text-white">Productivitat</h3>
+                    <p class="text-sm text-gray-400 mt-2">Gamma, Curipod.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+     <!-- NOVA SECCIÓ: ENGINYERIA DE PROMPTS -->
+     <section id="prompts" class="py-24 section-gradient relative overflow-hidden">
+        <div class="absolute inset-0 blob-effect w-[400px] h-[400px] top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 opacity-20"></div>
+        <div class="container mx-auto px-6 relative z-10">
+            <div class="text-center mb-16">
+                <span class="bg-white/10 text-ia-cyan text-xs font-bold px-3 py-1 rounded-full uppercase mb-4 inline-block border border-ia-cyan/30">Competència Clau</span>
+                <h2 class="text-4xl font-bold text-white mb-4">Enginyeria de Prompts</h2>
+                <div class="w-20 h-1 bg-white mx-auto mb-6"></div>
+                <p class="text-xl text-ia-gray-text max-w-3xl mx-auto">
+                    La qualitat de la resposta de la IA depén directament de la qualitat de la teua pregunta. Aprén a parlar l'idioma de la IA amb aquesta fórmula.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <!-- Visual Anatomy of a Prompt -->
+                <div class="bg-card p-8 rounded-2xl border border-white/10 shadow-2xl">
+                    <h3 class="text-2xl font-bold text-white mb-6 text-center"><i class="fa-solid fa-flask text-ia-purple mr-2"></i> La Fórmula Mestra</h3>
+                    <div class="space-y-4">
+                        <div class="flex items-center p-4 bg-ia-blue-dark/60 rounded-lg border-l-4 border-ia-cyan hover:bg-ia-blue-dark/80 transition">
+                            <div class="w-10 h-10 flex-shrink-0 bg-ia-cyan/20 rounded-full flex items-center justify-center text-ia-cyan font-bold mr-4">1</div>
+                            <div>
+                                <h4 class="text-white font-bold">ROL</h4>
+                                <p class="text-sm text-gray-400">"Actua com un expert en didàctica..."</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center p-4 bg-ia-blue-dark/60 rounded-lg border-l-4 border-ia-purple hover:bg-ia-blue-dark/80 transition">
+                            <div class="w-10 h-10 flex-shrink-0 bg-ia-purple/20 rounded-full flex items-center justify-center text-ia-purple font-bold mr-4">2</div>
+                            <div>
+                                <h4 class="text-white font-bold">CONTEXT</h4>
+                                <p class="text-sm text-gray-400">"Per a alumnes de 3r d'ESO amb dificultats..."</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center p-4 bg-ia-blue-dark/60 rounded-lg border-l-4 border-ia-green-accent hover:bg-ia-blue-dark/80 transition">
+                            <div class="w-10 h-10 flex-shrink-0 bg-ia-green-accent/20 rounded-full flex items-center justify-center text-ia-green-accent font-bold mr-4">3</div>
+                            <div>
+                                <h4 class="text-white font-bold">TASCA</h4>
+                                <p class="text-sm text-gray-400">"Crea un pla de classe detallat..."</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center p-4 bg-ia-blue-dark/60 rounded-lg border-l-4 border-ia-blue-light hover:bg-ia-blue-dark/80 transition">
+                            <div class="w-10 h-10 flex-shrink-0 bg-ia-blue-light/20 rounded-full flex items-center justify-center text-ia-blue-light font-bold mr-4">4</div>
+                            <div>
+                                <h4 class="text-white font-bold">FORMAT I RESTRICCIONS</h4>
+                                <p class="text-sm text-gray-400">"En una taula Markdown, to motivador, màx 200 paraules."</p>
+                            </div>
+                        </div>
+                    </div>
+                    <button onclick="openModal('modal_prompt_structure')" class="w-full mt-8 bg-white text-ia-blue-dark font-bold py-3 rounded-lg hover:bg-ia-cyan transition flex items-center justify-center">
+                        <i class="fa-solid fa-wand-magic-sparkles mr-2"></i> Veure Exemples Pràctics
+                    </button>
+                </div>
+
+                <!-- Explanation Text -->
+                <div class="space-y-6">
+                    <div class="group cursor-pointer p-6 rounded-xl hover:bg-white/5 transition border border-transparent hover:border-white/10">
+                        <h4 class="text-xl font-bold text-ia-cyan mb-2"><i class="fa-solid fa-comments mr-2"></i> Prompting Iteratiu</h4>
+                        <p class="text-gray-300">Rarament la primera resposta és perfecta. Conversa amb la IA: <em>"M'agrada, però fes-lo més breu"</em>, <em>"Afig més exemples"</em>, <em>"Canvia el to a un més acadèmic"</em>.</p>
+                    </div>
+                    <div class="group cursor-pointer p-6 rounded-xl hover:bg-white/5 transition border border-transparent hover:border-white/10">
+                        <h4 class="text-xl font-bold text-ia-purple mb-2"><i class="fa-solid fa-brain mr-2"></i> Few-Shot Prompting</h4>
+                        <p class="text-gray-300">Dona exemples a la IA del que vols. Si vols que corregisca exercicis amb un estil concret, dona-li un exemple d'un exercici corregit per tu primer. La IA imitarà el teu patró.</p>
+                    </div>
+                    <div class="group cursor-pointer p-6 rounded-xl hover:bg-white/5 transition border border-transparent hover:border-white/10">
+                        <h4 class="text-xl font-bold text-ia-green-accent mb-2"><i class="fa-solid fa-link mr-2"></i> Chain of Thought (Cadena de Pensament)</h4>
+                        <p class="text-gray-300">Per a tasques complexes, demana a la IA que <em>"pense pas a pas"</em> abans de donar la solució final. Això redueix dràsticament els errors de lògica i al·lucinacions.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. Metodología -->
+    <section id="metodologia" class="py-24 bg-ia-blue-dark text-white">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl font-bold mb-4">Integració Metodològica</h2>
+                <p class="text-lg opacity-80">Estratègies per a un ús pedagògic efectiu i crític.</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+                <div class="space-y-8">
+                    <div class="flex group">
+                        <div class="flex-shrink-0 h-12 w-12 rounded-full bg-white text-ia-blue-dark flex items-center justify-center font-bold text-xl group-hover:scale-110 transition">1</div>
+                        <div class="ml-6">
+                            <h4 class="text-xl font-bold">La IA com a Copilot (Teacher-in-the-loop)</h4>
+                            <p class="text-gray-200 text-sm mt-1">El docent manté sempre el control editorial i pedagògic. La IA suggereix, el docent decideix.</p>
+                        </div>
+                    </div>
+                    <div class="flex group">
+                        <div class="flex-shrink-0 h-12 w-12 rounded-full bg-white text-ia-blue-dark flex items-center justify-center font-bold text-xl group-hover:scale-110 transition">2</div>
+                        <div class="ml-6">
+                            <h4 class="text-xl font-bold">Avaluació del Procés vs Producte</h4>
+                            <p class="text-gray-200 text-sm mt-1">Davant la capacitat de la IA per a generar assajos, s'ha d'avaluar la defensa oral, l'esborrany, l'edició crítica i l'argumentació a classe.</p>
+                        </div>
+                    </div>
+                    <div class="flex group">
+                        <div class="flex-shrink-0 h-12 w-12 rounded-full bg-white text-ia-blue-dark flex items-center justify-center font-bold text-xl group-hover:scale-110 transition">3</div>
+                        <div class="ml-6">
+                            <h4 class="text-xl font-bold">Alfabetització en Prompts</h4>
+                            <p class="text-gray-200 text-sm mt-1">Ensenyar a l'alumnat a formular preguntes complexes (Context + Rol + Tasca + Format) per obtindre millors respostes.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-white/10 p-8 rounded-2xl backdrop-blur-sm border border-white/20 hover:bg-white/15 transition">
+                    <h3 class="text-2xl font-bold mb-4"><i class="fa-solid fa-lightbulb text-ia-cyan mr-2"></i> Exemple: "El Debat Invers"</h3>
+                    <div class="bg-ia-blue-dark/60 p-4 rounded mb-4 border-l-4 border-ia-cyan">
+                        <span class="text-ia-cyan font-bold text-xs uppercase">Objectiu:</span>
+                        <p class="text-sm font-semibold">Pensament Crític i Detecció de Biaixos</p>
+                    </div>
+                    <p class="text-gray-300 mb-4 leading-relaxed">
+                        "Demana a la IA que genere dos arguments convincents: un a favor i un altre en contra d'un tema polèmic. Els alumnes han d'analitzar quins biaixos presenta cada text, verificar les dades 'inventades' i debatre quin argument és més sòlid lògicament, no sols retòricament."
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. Quiz / Autoevaluación -->
+    <section id="quiz" class="py-24 section-gradient">
+        <div class="container mx-auto px-6 max-w-4xl">
+            <div class="bg-card border border-ia-blue-light/20 rounded-3xl p-10 shadow-2xl">
+                <div class="text-center mb-10">
+                    <span class="text-ia-cyan text-xs font-bold tracking-widest uppercase">Autoavaluació</span>
+                    <h2 class="text-3xl font-bold text-white mt-2">Valida els teus coneixements</h2>
+                    <p class="text-gray-400 text-sm mt-2">Respon a aquestes 5 preguntes clau.</p>
+                </div>
+
+                <div id="quiz-container" class="space-y-8">
+                    <!-- Q1 -->
+                    <div class="border-b border-white/10 pb-8">
+                        <p class="text-lg font-medium text-white mb-4">1. La IA Generativa "comprén" el significat dels textos que escriu?</p>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <button onclick="checkAnswer(this, false)" class="py-3 px-4 rounded-lg border border-white/20 text-gray-300 hover:bg-white/10 transition text-left">Sí, té comprensió semàntica avançada.</button>
+                            <button onclick="checkAnswer(this, true)" class="py-3 px-4 rounded-lg border border-white/20 text-gray-300 hover:bg-white/10 transition text-left">No, funciona per probabilitat estadística de paraules (lloro estocàstic).</button>
+                        </div>
+                        <div class="feedback hidden mt-3 text-sm p-2 rounded"></div>
+                    </div>
+                    <!-- Q2 -->
+                    <div class="border-b border-white/10 pb-8">
+                        <p class="text-lg font-medium text-white mb-4">2. Respecte al RGPD, quina acció està prohibida?</p>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <button onclick="checkAnswer(this, false)" class="py-3 px-4 rounded-lg border border-white/20 text-gray-300 hover:bg-white/10 transition text-left">Usar IA per a generar idees de lliçons anònimes.</button>
+                            <button onclick="checkAnswer(this, true)" class="py-3 px-4 rounded-lg border border-white/20 text-gray-300 hover:bg-white/10 transition text-left">Introducir noms, fotos o notes reals d'alumnes en ChatGPT públic.</button>
+                        </div>
+                        <div class="feedback hidden mt-3 text-sm p-2 rounded"></div>
+                    </div>
+                    <!-- Q3 -->
+                    <div class="border-b border-white/10 pb-8">
+                        <p class="text-lg font-medium text-white mb-4">3. Què són les "al·lucinacions" en IA?</p>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <button onclick="checkAnswer(this, true)" class="py-3 px-4 rounded-lg border border-white/20 text-gray-300 hover:bg-white/10 transition text-left">Dades inventades o falses que la IA presenta com a fets certs.</button>
+                            <button onclick="checkAnswer(this, false)" class="py-3 px-4 rounded-lg border border-white/20 text-gray-300 hover:bg-white/10 transition text-left">Errors de connexió amb el servidor.</button>
+                        </div>
+                        <div class="feedback hidden mt-3 text-sm p-2 rounded"></div>
+                    </div>
+                    <!-- Q4 -->
+                    <div class="border-b border-white/10 pb-8">
+                        <p class="text-lg font-medium text-white mb-4">4. Quina és l'estructura bàsica d'un bon Prompt?</p>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <button onclick="checkAnswer(this, false)" class="py-3 px-4 rounded-lg border border-white/20 text-gray-300 hover:bg-white/10 transition text-left">Ser molt breu i directe ("Fes un examen").</button>
+                            <button onclick="checkAnswer(this, true)" class="py-3 px-4 rounded-lg border border-white/20 text-gray-300 hover:bg-white/10 transition text-left">Definir Rol, Context, Tasca, Format i Restriccions.</button>
+                        </div>
+                        <div class="feedback hidden mt-3 text-sm p-2 rounded"></div>
+                    </div>
+                    <!-- Q5 -->
+                    <div>
+                        <p class="text-lg font-medium text-white mb-4">5. Com afecta la IA a l'avaluació?</p>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <button onclick="checkAnswer(this, true)" class="py-3 px-4 rounded-lg border border-white/20 text-gray-300 hover:bg-white/10 transition text-left">Desplaça el focus del producte final al procés de creació.</button>
+                            <button onclick="checkAnswer(this, false)" class="py-3 px-4 rounded-lg border border-white/20 text-gray-300 hover:bg-white/10 transition text-left">Fa impossible avaluar, per la qual cosa hem de prohibir la tecnologia.</button>
+                        </div>
+                        <div class="feedback hidden mt-3 text-sm p-2 rounded"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-black text-gray-500 py-12 border-t border-white/10">
+        <div class="container mx-auto px-6 text-center md:text-left flex flex-col md:flex-row justify-between items-center">
+            <div class="mb-6 md:mb-0">
+                <h2 class="text-2xl font-bold text-white">CEFIRE <span class="text-ia-cyan">IA I PC</span></h2>
+                <p class="text-sm mt-2">Recursos de Formació del Professorat.</p>
+                <p class="text-xs mt-1">Conselleria d'Educació, Universitats i Ocupació.</p>
+            </div>
+            <div class="flex space-x-6 text-2xl">
+                <a href="https://portal.edu.gva.es/cefire/wp-content/uploads/sites/1992/2025/10/IA_PAF_CFC_VAL.pdf" target="_blank" class="flex items-center space-x-2 text-ia-cyan hover:text-white transition group" title="Descarregar Guia Oficial">
+                    <i class="fa-solid fa-file-pdf text-3xl group-hover:scale-110 transition"></i>
+                    <span class="text-sm font-bold uppercase tracking-widest border-b border-ia-cyan pb-1 group-hover:border-white">Descarregar Guia PDF</span>
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- MODALS SYSTEM (Hidden by default) -->
+    <div id="modal-backdrop" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-[60] hidden transition-opacity opacity-0"></div>
+
+    <!-- Template for Modals -->
+    
+    <!-- Modal: Que es IA -->
+    <div id="modal_ia_que_es" class="fixed inset-0 z-[70] hidden flex items-center justify-center p-4 pointer-events-none">
+        <div class="bg-ia-blue-dark border border-ia-cyan w-full max-w-3xl max-h-[90vh] overflow-y-auto rounded-2xl shadow-2xl transform scale-95 opacity-0 transition-all pointer-events-auto">
+            <div class="p-8">
+                <div class="flex justify-between items-start mb-6">
+                    <h3 class="text-3xl font-bold text-ia-cyan">1. Definició i Evolució de la IA</h3>
+                    <button onclick="closeAllModals()" class="text-gray-400 hover:text-white"><i class="fa-solid fa-xmark text-3xl"></i></button>
+                </div>
+                <div class="text-gray-300 space-y-6 leading-relaxed text-lg">
+                    <p>La <strong>Intel·ligència Artificial (IA)</strong> no és una tecnologia nova, però el seu impacte actual no té precedents. Es defineix com la capacitat d'un sistema per a interpretar correctament dades externes, aprendre d'aquestes dades i emprar eixos coneixements per a aconseguir tasques i metes concretes.</p>
+                    
+                    <h4 class="text-white font-bold text-xl border-b border-ia-cyan/30 pb-2">Fites Clau</h4>
+                    <ul class="list-disc list-inside space-y-2 pl-4">
+                        <li><strong>1950:</strong> Alan Turing i el "Test de Turing".</li>
+                        <li><strong>1997:</strong> Deep Blue venç a Kasparov (IA Simbòlica/Lògica).</li>
+                        <li><strong>2010s:</strong> Auge del Deep Learning (Xarxes Neuronals Profundes).</li>
+                        <li><strong>2017:</strong> El paper "Attention is all you need" introdueix els <strong>Transformers</strong>, la base de GPT.</li>
+                        <li><strong>2022:</strong> ChatGPT democratitza l'accés a la IA Generativa.</li>
+                    </ul>
+
+                    <div class="bg-white/5 p-6 rounded-lg border-l-4 border-ia-cyan">
+                        <strong>Diferència vital:</strong> Una calculadora segueix regles fixes. Una IA *aprén* patrons a partir de dades i pot generalitzar solucions a problemes que no ha vist abans.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal: Tipos IA -->
+    <div id="modal_ia_tipos" class="fixed inset-0 z-[70] hidden flex items-center justify-center p-4 pointer-events-none">
+        <div class="bg-ia-blue-dark border border-ia-purple w-full max-w-3xl max-h-[90vh] overflow-y-auto rounded-2xl shadow-2xl transform scale-95 opacity-0 transition-all pointer-events-auto">
+            <div class="p-8">
+                <div class="flex justify-between items-start mb-6">
+                    <h3 class="text-3xl font-bold text-ia-purple">2. Tipus d'IA: El Canvi de Paradigma</h3>
+                    <button onclick="closeAllModals()" class="text-gray-400 hover:text-white"><i class="fa-solid fa-xmark text-3xl"></i></button>
+                </div>
+                <div class="text-gray-300 space-y-6 leading-relaxed text-lg">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="bg-white/5 p-4 rounded-lg">
+                            <h4 class="text-white font-bold text-xl mb-2 text-ia-purple">IA Discriminativa / Predictiva</h4>
+                            <p class="text-sm">Es dedica a <strong>classificar</strong> dades o predir un valor.</p>
+                            <ul class="list-disc list-inside mt-2 text-sm opacity-80">
+                                <li>Detectar spam en correus.</li>
+                                <li>Recomanacions de Netflix/Spotify.</li>
+                                <li>Reconeixement facial.</li>
+                                <li>Predicció del clima.</li>
+                            </ul>
+                        </div>
+                        <div class="bg-ia-purple/10 p-4 rounded-lg border border-ia-purple/30">
+                            <h4 class="text-white font-bold text-xl mb-2 text-ia-cyan">IA Generativa (GenAI)</h4>
+                            <p class="text-sm">Es dedica a <strong>crear</strong> contingut nou que no existia.</p>
+                            <ul class="list-disc list-inside mt-2 text-sm opacity-80">
+                                <li>Redactar un poema.</li>
+                                <li>Generar una imatge realista.</li>
+                                <li>Escriure codi de programari.</li>
+                                <li>Crear una melodia.</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <p>La disrupció en educació prové de la <strong>GenAI</strong>, ja que automatitza tasques cognitives (escriure, resumir, planificar) que abans eren exclusives de l'ésser humà.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal: Como Piensa -->
+    <div id="modal_ia_como_piensa" class="fixed inset-0 z-[70] hidden flex items-center justify-center p-4 pointer-events-none">
+        <div class="bg-ia-blue-dark border border-ia-green-accent w-full max-w-3xl max-h-[90vh] overflow-y-auto rounded-2xl shadow-2xl transform scale-95 opacity-0 transition-all pointer-events-auto">
+            <div class="p-8">
+                <div class="flex justify-between items-start mb-6">
+                    <h3 class="text-3xl font-bold text-ia-green-accent">3. La Caixa Negra: Xarxes Neuronals</h3>
+                    <button onclick="closeAllModals()" class="text-gray-400 hover:text-white"><i class="fa-solid fa-xmark text-3xl"></i></button>
+                </div>
+                <div class="text-gray-300 space-y-6 leading-relaxed text-lg">
+                    <p>Per a entendre les seues limitacions, cal entendre com funciona. Els Models de Llenguatge (LLM) no lligen com nosaltres. Transformen les paraules en números (<strong>Tokens</strong>).</p>
+                    
+                    <h4 class="text-white font-bold text-xl">El Loro Estocàstic</h4>
+                    <p>La IA funciona predient la <strong>següent paraula més probable</strong> en una seqüència, basant-se en milers de milions de textos llegits durant el seu entrenament.</p>
+                    
+                    <div class="bg-black/40 p-6 rounded-lg font-mono text-sm border-l-4 border-ia-green-accent">
+                        <strong>Prompt:</strong> "El cel és de color..."<br><br>
+                        <strong>Càlcul intern de la IA:</strong><br>
+                        - Blau (90% probabilitat)<br>
+                        - Gris (8% probabilitat)<br>
+                        - Verd (0.5% probabilitat)<br><br>
+                        <strong>Resultat:</strong> "Blau"
+                    </div>
+
+                    <p><strong>Implicació Educativa:</strong> Si la IA no "entén" conceptes, sols prediu paraules, pot generar frases gramaticalment perfectes però conceptualment falses. Per això la supervisió és obligatòria.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal: Personalizacion -->
+    <div id="modal_beneficio_personalizacion" class="fixed inset-0 z-[70] hidden flex items-center justify-center p-4 pointer-events-none">
+        <div class="bg-ia-blue-dark border border-ia-cyan w-full max-w-3xl max-h-[90vh] overflow-y-auto rounded-2xl shadow-2xl transform scale-95 opacity-0 transition-all pointer-events-auto">
+            <div class="p-8">
+                <div class="flex justify-between items-start mb-6">
+                    <h3 class="text-3xl font-bold text-ia-cyan">Benefici: Personalització i Inclusió</h3>
+                    <button onclick="closeAllModals()" class="text-gray-400 hover:text-white"><i class="fa-solid fa-xmark text-3xl"></i></button>
+                </div>
+                <div class="text-gray-300 space-y-4">
+                    <p>La IA permet aplicar el Disseny Universal per a l'Aprenentatge (DUA) a escala real.</p>
+                    <ul class="list-disc list-inside space-y-3">
+                        <li><strong>Anivellament de textos:</strong> "Reescriu aquest article científic perquè l'entenga un alumne de 10 anys".</li>
+                        <li><strong>Suport lingüístic:</strong> Traducció instantània per a alumnat nouvingut.</li>
+                        <li><strong>Formats alternatius:</strong> Convertir text a veu (àudio) per a alumnes amb dislèxia o discapacitat visual.</li>
+                        <li><strong>Tutors Socràtics:</strong> Crear chatbots que no donen la resposta, sinó que guien a l'alumne amb preguntes ("No em digues la solució, dona'm una pista").</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal: Optimizacion -->
+    <div id="modal_beneficio_optimizacion" class="fixed inset-0 z-[70] hidden flex items-center justify-center p-4 pointer-events-none">
+        <div class="bg-ia-blue-dark border border-ia-purple w-full max-w-3xl max-h-[90vh] overflow-y-auto rounded-2xl shadow-2xl transform scale-95 opacity-0 transition-all pointer-events-auto">
+            <div class="p-8">
+                <div class="flex justify-between items-start mb-6">
+                    <h3 class="text-3xl font-bold text-ia-purple">Benefici: Eficiència Docent</h3>
+                    <button onclick="closeAllModals()" class="text-gray-400 hover:text-white"><i class="fa-solid fa-xmark text-3xl"></i></button>
+                </div>
+                <div class="text-gray-300 space-y-4">
+                    <p>El temps estalviat en burocràcia s'inverteix en atenció a l'alumnat.</p>
+                    <h4 class="font-bold text-white mt-4">Exemples pràctics:</h4>
+                    <ul class="list-disc list-inside space-y-2">
+                        <li>Generar rúbriques detallades en format taula per a copiar a Excel.</li>
+                        <li>Redactar correus administratius o informes base.</li>
+                        <li>Crear preguntes tipus test (Moodle XML) a partir d'un PDF.</li>
+                        <li>Planificar situacions d'aprenentatge completes alineades amb la LOMLOE.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+     <!-- Modal: Recursos -->
+     <div id="modal_beneficio_recursos" class="fixed inset-0 z-[70] hidden flex items-center justify-center p-4 pointer-events-none">
+        <div class="bg-ia-blue-dark border border-ia-green-accent w-full max-w-3xl max-h-[90vh] overflow-y-auto rounded-2xl shadow-2xl transform scale-95 opacity-0 transition-all pointer-events-auto">
+            <div class="p-8">
+                <div class="flex justify-between items-start mb-6">
+                    <h3 class="text-3xl font-bold text-ia-green-accent">Benefici: Recursos i Creativitat</h3>
+                    <button onclick="closeAllModals()" class="text-gray-400 hover:text-white"><i class="fa-solid fa-xmark text-3xl"></i></button>
+                </div>
+                <div class="text-gray-300 space-y-4">
+                    <p>La IA actua com un company de "Brainstorming" infinit.</p>
+                    <ul class="list-disc list-inside space-y-3">
+                        <li><strong>Imatges a mida:</strong> "Crea una imatge d'una cèl·lula animal estil píxel-art per a una presentació".</li>
+                        <li><strong>Exemples contextualitzats:</strong> "Explica la gravetat usant una analogia amb futbol".</li>
+                        <li><strong>Roleplay:</strong> Simular una conversa amb un personatge històric (ex. entrevistar a Cervantes).</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal: Privacidad -->
+    <div id="modal_desafio_privacidad" class="fixed inset-0 z-[70] hidden flex items-center justify-center p-4 pointer-events-none">
+        <div class="bg-ia-blue-dark border border-red-500 w-full max-w-3xl max-h-[90vh] overflow-y-auto rounded-2xl shadow-2xl transform scale-95 opacity-0 transition-all pointer-events-auto">
+            <div class="p-8">
+                <div class="flex justify-between items-start mb-6">
+                    <h3 class="text-3xl font-bold text-red-400">Risc: Privacitat (RGPD)</h3>
+                    <button onclick="closeAllModals()" class="text-gray-400 hover:text-white"><i class="fa-solid fa-xmark text-3xl"></i></button>
+                </div>
+                <div class="text-gray-300 space-y-4 text-lg">
+                    <div class="bg-red-500/10 p-6 rounded border border-red-500/50">
+                        <h4 class="font-bold text-red-400 mb-2"><i class="fa-solid fa-triangle-exclamation"></i> LÍNIA ROJA</h4>
+                        <p>Mai introduïsques <strong>Dades Personals</strong> (Noms, Cognoms, DNI, Fotos, Notes, Diagnòstics mèdics) en eines d'IA públiques o gratuïtes.</p>
+                    </div>
+                    <p><strong>Per què?</strong></p>
+                    <ul class="list-disc list-inside space-y-2">
+                        <li>La informació que introdueixes s'utilitza per a reentrenar al model (passa a ser propietat de l'empresa).</li>
+                        <li>No tens control sobre on s'emmagatzemen eixes dades (servidors fora de la UE).</li>
+                        <li><strong>Solució:</strong> Usar "Walled Gardens" (entorns corporatius segurs) o anonimitzar totalment les dades (Ex: "Alumne A").</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal: Sesgos -->
+    <div id="modal_desafio_sesgos" class="fixed inset-0 z-[70] hidden flex items-center justify-center p-4 pointer-events-none">
+        <div class="bg-ia-blue-dark border border-yellow-500 w-full max-w-3xl max-h-[90vh] overflow-y-auto rounded-2xl shadow-2xl transform scale-95 opacity-0 transition-all pointer-events-auto">
+            <div class="p-8">
+                <div class="flex justify-between items-start mb-6">
+                    <h3 class="text-3xl font-bold text-yellow-400">Risc: Biaixos i Al·lucinacions</h3>
+                    <button onclick="closeAllModals()" class="text-gray-400 hover:text-white"><i class="fa-solid fa-xmark text-3xl"></i></button>
+                </div>
+                <div class="text-gray-300 space-y-4 text-lg">
+                    <h4 class="text-white font-bold">Biaixos (Bias)</h4>
+                    <p>La IA s'entrena amb Internet. Internet reflecteix els prejudicis de la societat.</p>
+                    <ul class="list-disc list-inside pl-4 opacity-80 text-sm">
+                        <li>Si demanes "una imatge d'un metge", probablement genere un home blanc.</li>
+                        <li>Si demanes "una imatge d'una persona netejant", probablement genere una dona.</li>
+                    </ul>
+                    
+                    <h4 class="text-white font-bold mt-4">Al·lucinacions</h4>
+                    <p>Quan la IA no sap la resposta, <strong>se la inventa</strong> per a satisfer a l'usuari, amb total seguretat i eloqüència. Pot inventar bibliografia, dates històriques o lleis físiques.</p>
+                    <p class="font-bold text-yellow-400">El docent ha d'actuar sempre com a verificador final (Fact-Checker).</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal: Brecha -->
+    <div id="modal_desafio_brecha" class="fixed inset-0 z-[70] hidden flex items-center justify-center p-4 pointer-events-none">
+        <div class="bg-ia-blue-dark border border-blue-400 w-full max-w-3xl max-h-[90vh] overflow-y-auto rounded-2xl shadow-2xl transform scale-95 opacity-0 transition-all pointer-events-auto">
+            <div class="p-8">
+                <div class="flex justify-between items-start mb-6">
+                    <h3 class="text-3xl font-bold text-blue-400">Risc: Bretxa Digital i Propietat</h3>
+                    <button onclick="closeAllModals()" class="text-gray-400 hover:text-white"><i class="fa-solid fa-xmark text-3xl"></i></button>
+                </div>
+                <div class="text-gray-300 space-y-4 text-lg">
+                    <p><strong>Bretxa Digital:</strong> Les eines més potents (GPT-4, Midjourney) són de pagament. Si basem l'educació en elles, creem desigualtat entre alumnes que poden pagar-les i els que no.</p>
+                    <p><strong>Propietat Intel·lectual:</strong> De qui és una obra creada per IA? Actualment, la legislació indica que no té "copyright" al no ser obra humana, però és un camp legal en evolució.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal: Herramienta Texto -->
+    <div id="modal_herramienta_texto" class="fixed inset-0 z-[70] hidden flex items-center justify-center p-4 pointer-events-none">
+        <div class="bg-ia-blue-dark border border-ia-cyan w-full max-w-3xl max-h-[90vh] overflow-y-auto rounded-2xl shadow-2xl transform scale-95 opacity-0 transition-all pointer-events-auto">
+            <div class="p-8">
+                <div class="flex justify-between items-start mb-6">
+                    <h3 class="text-3xl font-bold text-ia-cyan">Eines de Text (LLMs)</h3>
+                    <button onclick="closeAllModals()" class="text-gray-400 hover:text-white"><i class="fa-solid fa-xmark text-3xl"></i></button>
+                </div>
+                <div class="space-y-4 text-gray-300">
+                    <p>Models de Llenguatge Gran. Són la base de la IA educativa actual.</p>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div class="bg-white/5 p-4 rounded">
+                            <strong class="text-white">ChatGPT (OpenAI)</strong>
+                            <p class="text-sm">Versió actual: <strong>GPT-5 / o1</strong>. Capacitat de raonament avançat i multimodalitat nativa.</p>
+                        </div>
+                        <div class="bg-white/5 p-4 rounded">
+                            <strong class="text-white">Microsoft Copilot</strong>
+                            <p class="text-sm">Integra <strong>GPT-5 Turbo</strong>. Connectat a Internet. Segur per a dades corporatives (compte GVA).</p>
+                        </div>
+                        <div class="bg-white/5 p-4 rounded">
+                            <strong class="text-white">Claude (Anthropic)</strong>
+                            <p class="text-sm">Model: <strong>Claude 4</strong> (Opus/Sonnet). Líder en redacció natural i finestres de context enormes.</p>
+                        </div>
+                        <div class="bg-white/5 p-4 rounded">
+                            <strong class="text-white">Gemini (Google)</strong>
+                            <p class="text-sm">Model: <strong>Gemini 2.5 Pro</strong>. Integració total en Workspace i anàlisi profunda de vídeo.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal: Herramienta Imagen -->
+    <div id="modal_herramienta_imagen" class="fixed inset-0 z-[70] hidden flex items-center justify-center p-4 pointer-events-none">
+        <div class="bg-ia-blue-dark border border-ia-purple w-full max-w-3xl max-h-[90vh] overflow-y-auto rounded-2xl shadow-2xl transform scale-95 opacity-0 transition-all pointer-events-auto">
+            <div class="p-8">
+                <div class="flex justify-between items-start mb-6">
+                    <h3 class="text-3xl font-bold text-ia-purple">Eines Multimèdia</h3>
+                    <button onclick="closeAllModals()" class="text-gray-400 hover:text-white"><i class="fa-solid fa-xmark text-3xl"></i></button>
+                </div>
+                 <div class="space-y-4 text-gray-300">
+                    <p>Transformen text en contingut visual.</p>
+                    <ul class="list-disc list-inside space-y-2">
+                        <li><strong>DALL-E 3:</strong> Integrat en ChatGPT i Copilot. Entén molt bé les instruccions complexes.</li>
+                        <li><strong>Midjourney v7:</strong> L'estàndard de qualitat artística fotorealista. Funciona via web i Discord.</li>
+                        <li><strong>Canva Magic Media:</strong> Accessible i fàcil d'usar per a disseny gràfic docent.</li>
+                        <li><strong>Freepik Pikaso:</strong> Eina ràpida per a esbossos i generació en temps real.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+     <!-- Modal: Herramienta Audio -->
+     <div id="modal_herramienta_audio" class="fixed inset-0 z-[70] hidden flex items-center justify-center p-4 pointer-events-none">
+        <div class="bg-ia-blue-dark border border-ia-green-accent w-full max-w-3xl max-h-[90vh] overflow-y-auto rounded-2xl shadow-2xl transform scale-95 opacity-0 transition-all pointer-events-auto">
+            <div class="p-8">
+                <div class="flex justify-between items-start mb-6">
+                    <h3 class="text-3xl font-bold text-ia-green-accent">Eines d'Àudio/Veu</h3>
+                    <button onclick="closeAllModals()" class="text-gray-400 hover:text-white"><i class="fa-solid fa-xmark text-3xl"></i></button>
+                </div>
+                <div class="space-y-4 text-gray-300">
+                    <ul class="list-disc list-inside space-y-2">
+                        <li><strong>Suno AI (v4):</strong> Composició musical completa (lletra + veu + instrumental) amb qualitat d'estudi.</li>
+                        <li><strong>ElevenLabs:</strong> Text a veu (TTS) ultra realista i clonació de veu amb traducció de vídeo automàtica.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal: Herramienta Presentacion -->
+    <div id="modal_herramienta_presentacion" class="fixed inset-0 z-[70] hidden flex items-center justify-center p-4 pointer-events-none">
+        <div class="bg-ia-blue-dark border border-ia-blue-light w-full max-w-3xl max-h-[90vh] overflow-y-auto rounded-2xl shadow-2xl transform scale-95 opacity-0 transition-all pointer-events-auto">
+            <div class="p-8">
+                <div class="flex justify-between items-start mb-6">
+                    <h3 class="text-3xl font-bold text-ia-blue-light">Eines de Productivitat</h3>
+                    <button onclick="closeAllModals()" class="text-gray-400 hover:text-white"><i class="fa-solid fa-xmark text-3xl"></i></button>
+                </div>
+                <div class="space-y-4 text-gray-300">
+                    <ul class="list-disc list-inside space-y-2">
+                        <li><strong>Gamma App:</strong> Genera presentacions, documents i webs completes a partir d'un esquema.</li>
+                        <li><strong>Curipod:</strong> Crea lliçons interactives amb enquestes i dibuixos generats per IA.</li>
+                        <li><strong>GoblinTools:</strong> Ajuda a estudiants (especialment neurodivergents) a descompondre tasques complexes.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- NOU MODAL: ESTRUCTURA PROMPTS (Enginyeria de Prompts) -->
+    <div id="modal_prompt_structure" class="fixed inset-0 z-[70] hidden flex items-center justify-center p-4 pointer-events-none">
+        <div class="bg-ia-blue-dark border border-white w-full max-w-4xl max-h-[90vh] overflow-y-auto rounded-2xl shadow-2xl transform scale-95 opacity-0 transition-all pointer-events-auto">
+            <div class="p-8">
+                <div class="flex justify-between items-start mb-6">
+                    <h3 class="text-3xl font-bold text-white">Exemples d'Enginyeria de Prompts</h3>
+                    <button onclick="closeAllModals()" class="text-gray-400 hover:text-white"><i class="fa-solid fa-xmark text-3xl"></i></button>
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 text-gray-300">
+                    <!-- Bad Prompt -->
+                    <div class="bg-red-500/10 border border-red-500/30 p-6 rounded-xl">
+                        <h4 class="text-red-400 font-bold mb-4 flex items-center"><i class="fa-solid fa-thumbs-down mr-2"></i> Mal Prompt</h4>
+                        <p class="italic text-white/80 mb-4">"Fes un examen d'història sobre la Guerra Civil."</p>
+                        <ul class="text-sm space-y-2 list-disc list-inside text-red-300/80">
+                            <li>Ambigu: Per a quin curs?</li>
+                            <li>Sense format: Test? Desenvolupament?</li>
+                            <li>Sense rol: To acadèmic o divulgatiu?</li>
+                        </ul>
+                    </div>
+
+                    <!-- Good Prompt -->
+                    <div class="bg-green-500/10 border border-green-500/30 p-6 rounded-xl">
+                        <h4 class="text-green-400 font-bold mb-4 flex items-center"><i class="fa-solid fa-thumbs-up mr-2"></i> Bon Prompt</h4>
+                        <p class="italic text-white/80 mb-4 text-sm">"Actua com un professor d'Història de 4t d'ESO <strong>[ROL]</strong>. Crea un examen tipus test de 10 preguntes sobre la Guerra Civil Espanyola <strong>[TASCA]</strong>. Les preguntes s'han de centrar en les causes i conseqüències, evitant dates exactes <strong>[RESTRICCIÓ]</strong>. Format taula amb columnes: Pregunta, Opcions, Resposta Correcta <strong>[FORMAT]</strong>."</p>
+                    </div>
+                </div>
+
+                <div class="mt-8 bg-white/5 p-6 rounded-xl border border-white/20">
+                    <h4 class="text-ia-cyan font-bold mb-2">Plantilla Mestra (Copia i Pega)</h4>
+                    <code class="block bg-black/50 p-4 rounded text-sm font-mono text-gray-300 select-all">
+                        Actua com [ROL EXPERT].<br>
+                        La teua tasca és [ACCIÓ A REALITZAR] per a [PÚBLIC OBJECTIU/CONTEXT].<br>
+                        El format d'eixida ha de ser [FORMAT DESITJAT: TAULA, LLISTA, TEXT].<br>
+                        Assegura't d'incloure [REQUISIT 1] i evitar [RESTRICCIÓ 1].<br>
+                        Usa un to [TO: FORMAL, PRÒXIM, SOCRÀTIC].
+                    </code>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- LOGIC -->
+    <script>
+        // --- Modal Logic ---
+        const modalBackdrop = document.getElementById('modal-backdrop');
+        let activeModal = null;
+
+        function openModal(modalId) {
+            const modal = document.getElementById(modalId);
+            if (!modal) return;
+
+            // Show Backdrop
+            modalBackdrop.classList.remove('hidden');
+            setTimeout(() => {
+                modalBackdrop.classList.remove('opacity-0');
+            }, 10);
+
+            // Show Modal
+            modal.classList.remove('hidden');
+            const innerContent = modal.querySelector('div');
+            
+            // Animation
+            setTimeout(() => {
+                innerContent.classList.remove('scale-95', 'opacity-0');
+                innerContent.classList.add('scale-100', 'opacity-100');
+            }, 10);
+
+            activeModal = modal;
+            document.body.classList.add('overflow-hidden'); // Prevent body scroll
+        }
+
+        function closeAllModals() {
+            if (!activeModal) return;
+
+            const innerContent = activeModal.querySelector('div');
+            
+            // Animation reverse
+            innerContent.classList.remove('scale-100', 'opacity-100');
+            innerContent.classList.add('scale-95', 'opacity-0');
+            modalBackdrop.classList.add('opacity-0');
+
+            setTimeout(() => {
+                activeModal.classList.add('hidden');
+                modalBackdrop.classList.add('hidden');
+                document.body.classList.remove('overflow-hidden');
+                activeModal = null;
+            }, 300);
+        }
+
+        // Close on backdrop click
+        modalBackdrop.addEventListener('click', closeAllModals);
+
+        // Close on Escape key
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeAllModals();
+        });
+
+
+        // --- Quiz Logic ---
+        function checkAnswer(btn, isCorrect) {
+            const parent = btn.parentElement;
+            const feedback = parent.nextElementSibling;
+            const allBtns = parent.querySelectorAll('button');
+
+            // Disable buttons
+            allBtns.forEach(b => {
+                b.classList.remove('hover:bg-white/10');
+                b.classList.add('opacity-50', 'cursor-not-allowed');
+                b.disabled = true;
+            });
+
+            feedback.classList.remove('hidden');
+
+            if (isCorrect) {
+                btn.classList.remove('border-white/20', 'text-gray-300');
+                btn.classList.add('bg-ia-green-accent/20', 'border-ia-green-accent', 'text-white');
+                feedback.innerHTML = '<i class="fa-solid fa-check-circle mr-2"></i> <strong>¡Correcte!</strong> Exacte.';
+                feedback.classList.add('text-ia-green-accent', 'bg-ia-green-accent/10');
+            } else {
+                btn.classList.remove('border-white/20', 'text-gray-300');
+                btn.classList.add('bg-red-500/20', 'border-red-500', 'text-white');
+                feedback.innerHTML = '<i class="fa-solid fa-xmark-circle mr-2"></i> <strong>Incorrecte.</strong> Revisa la informació dels mòduls.';
+                feedback.classList.add('text-red-400', 'bg-red-500/10');
+            }
+        }
+    </script>
+</body>
+</html>
